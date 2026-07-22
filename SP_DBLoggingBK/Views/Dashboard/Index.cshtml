@@ -1,0 +1,186 @@
+﻿@model SP_DBLoggingBK.Controllers.DashboardStatsModel
+
+@{
+    ViewData["Title"] = "لوحة التحكم الرئيسية";
+}
+
+<!-- Bootstrap 5 CSS & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<style>
+    body {
+        direction: rtl;
+        text-align: right;
+        background-color: #f4f6f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .hero-header {
+        background: linear-gradient(135deg, #a81315 50%, #0f172a 10%);
+        color: white;
+        padding: 2.5rem 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .stat-card {
+        border: none;
+        border-radius: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+    .nav-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+        .nav-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15) !important;
+            color: inherit;
+        }
+
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+    }
+</style>
+
+<div class="container py-4">
+
+    <!-- الهيدر الترحيبي -->
+    <div class="hero-header mb-5 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold m-0"><i class="bi bi-speedometer2 me-2"></i> نظام إدارة وتوثيق الإجراءات المخزنة</h2>
+            <p class="text-white-50 mt-2 mb-0">لوحة التحكم المركزية لإجراء النسخ الاحتياطي والتعديل والتتبع</p>
+        </div>
+        <div class="d-none d-md-block">
+            <span class="badge bg-primary fs-6 px-3 py-2"><i class="bi bi-database-check me-1"></i> النظام متصل</span>
+        </div>
+    </div>
+
+    <!-- كروت الإحصائيات السريعة -->
+    <div class="row g-3 mb-5">
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm p-3 border-start border-primary border-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small fw-bold">إجمالي الإجراءات</div>
+                        <div class="fs-3 fw-bold text-dark mt-1">@Model.TotalProcedures</div>
+                    </div>
+                    <div class="icon-box bg-primary text-white">
+                        <i class="bi bi-code-square"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm p-3 border-start border-success border-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small fw-bold">النسخ الاحتياطية</div>
+                        <div class="fs-3 fw-bold text-dark mt-1">@Model.TotalBackups</div>
+                    </div>
+                    <div class="icon-box bg-success text-white">
+                        <i class="bi bi-cloud-arrow-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm p-3 border-start border-warning border-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small fw-bold">عمليات التعديل/الاستبدال</div>
+                        <div class="fs-3 fw-bold text-dark mt-1">@Model.TotalReplacements</div>
+                    </div>
+                    <div class="icon-box bg-warning text-dark">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm p-3 border-start border-info border-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small fw-bold">إجمالي السجلات الموثقة</div>
+                        <div class="fs-3 fw-bold text-dark mt-1">@Model.TotalLogOperations</div>
+                    </div>
+                    <div class="icon-box bg-info text-white">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- كروت الانتقال بين الواجهات -->
+    <h4 class="fw-bold mb-4 text-secondary"><i class="bi bi-grid-fill me-2"></i> الخدمات والواجهات المتاحة</h4>
+
+    <div class="row g-4">
+
+        <!-- 1. واجهة النسخ الاحتياطي الشامل -->
+        <div class="col-md-4">
+            <a href="/SpBackup/Index" class="nav-card card shadow-sm h-100 p-4 border-0">
+                <div class="icon-box bg-success bg-opacity-10 text-success mb-3">
+                    <i class="bi bi-cloud-download-fill"></i>
+                </div>
+                <h5 class="fw-bold text-dark">النسخ الاحتياطي الشامل</h5>
+                <p class="text-muted small">تصدير جميع الإجراءات المخزنة دفعة واحدة وتفريغها في مجلد <code>E:\Sp_BackUp</code>.</p>
+                <div class="mt-auto fw-bold text-success align-self-end">
+                    انتقال <i class="bi bi-arrow-left"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- 2. واجهة استبدال وتعديل إجراء -->
+        <div class="col-md-4">
+            <a href="/Procedure/Index" class="nav-card card shadow-sm h-100 p-4 border-0">
+                <div class="icon-box bg-warning bg-opacity-10 text-warning mb-3">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+                <h5 class="fw-bold text-dark">استبدال وتحديث إجراء</h5>
+                <p class="text-muted small">اختيار إجراء معين لاستبداله بكود من مجلد <code>E:\Stord_in</code> مع حفظ نسخة احتياطية في <code>E:\Stord_out</code>.</p>
+                <div class="mt-auto fw-bold text-warning align-self-end">
+                    انتقال <i class="bi bi-arrow-left"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- 3. واجهة سجل التوثيق -->
+        <div class="col-md-4">
+            <a href="/ProcedureLog/Index" class="nav-card card shadow-sm h-100 p-4 border-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary mb-3">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+                <h5 class="fw-bold text-dark">سجل العمليات (Audit Logs)</h5>
+                <p class="text-muted small">عرض كل التغييرات والتحديثات والباك اب التي تمت على قاعدة البيانات مع البحث والترتيب.</p>
+                <div class="mt-auto fw-bold text-primary align-self-end">
+                    انتقال <i class="bi bi-arrow-left"></i>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

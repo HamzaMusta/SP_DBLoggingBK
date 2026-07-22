@@ -1,0 +1,168 @@
+﻿@using static SP_DBLoggingBK.Models.Model;
+@model ProcedureOperationModel
+
+@{
+    ViewData["Title"] = "إدارة الإجراءات المخزنة";
+}
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<!-- Select2 CSS للبحث داخل Dropdown -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+
+<style>
+    body {
+        direction: rtl;
+        text-align: right;
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+    }
+
+    .card-header {
+        background-color: #a81315;
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #495057;
+    }
+
+    .btn-primary-custom {
+        background-color: #e67e22;
+        border: none;
+        color: white;
+    }
+
+        .btn-primary-custom:hover {
+            background-color: #d35400;
+            color: white;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            @if (ViewBag.Success != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi bi-check-circle-fill ms-2"></i> @ViewBag.Success
+                    <button type="button" class="btn-close ms-auto me-0" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill ms-2"></i> @ViewBag.Error
+                    <button type="button" class="btn-close ms-auto me-0" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="card shadow-lg">
+                <div class="card-header text-center p-3">
+                    <h2 class="m-0 text-white">إدارة وتحديث الإجراءات المخزنة</h2>
+                </div>
+                <div class="card-body p-5">
+                    <!-- التعديل هنا: تحديد الكنترولر والأكشن بوضوح -->
+                    <form action="/Procedure/ProcessProcedure" method="post">
+                    @* <form asp-action="ProcessProcedure" method="post"> *@
+
+                        <div class="mb-4">
+                            <label class="form-label">اختر الإجراء المخزن (Procedure Name):</label>
+                            @Html.DropDownListFor(
+                                m => m.ProcedureName,
+                                (IEnumerable<SelectListItem>)ViewBag.ProceduresList,
+                                "-- اختر من القائمة --",
+                                new { @class = "form-select select2-search", @required = "required" }
+                            )
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">مسار مجلد المدخلات (Input Folder):</label>
+                            <input type="hidden" id="InputFolder" name="InputFolder" value="E:\Stord_in" />
+                        </div>
+
+                        <!-- الجديد الصحيح المضمون إرساله -->
+                       
+                        
+
+                        <div class="mb-4">
+                            <label class="form-label">مسار مجلد المخرجات (Output Folder):</label>
+                            <input type="hidden" id="OutputFolder" name="OutputFolder" value="E:\Stord_out" />
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label">نص للتوضيح / سبب التعديل:</label>
+                            <textarea asp-for="Description" name="Description" id="Description" class="form-control" rows="3" placeholder="أدخل تفاصيل التعديل..."></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary-custom btn-lg shadow-sm">
+                                <i class="bi bi-cloud-arrow-down-fill ms-2"></i> تصدير واستبدال الإجراء
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* 
+<!-- jQuery + Bootstrap JS + Select2 JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+
+    $('form').on('submit', function (e) {
+    if ($(this).valid && !$(this).valid()) {
+    return false;
+    }
+    });
+
+    // إجبار Select2 على التحديث عند تغيير القيمة لإزالة خطأ التحقق
+    $('.select2-search').on('change', function () {
+    $(this).trigger('blur');
+    // });
+    // $(document).ready(function() {
+    // $('.select2-search').select2({
+    // theme: 'bootstrap-5',
+    // dir: 'rtl',
+    // placeholder: '-- اكتب اسم الإجراء أو اختر من القائمة --',
+    // allowClear: true,
+    // width: '100%' لضمان أخذ العرض الكامل للمربع
+    // });
+    // });
+</script> *@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+    // 1. تفعيل Select2 بشكل صحيح
+    $('.select2-search').select2({
+    theme: 'bootstrap-5',
+    dir: 'rtl',
+    placeholder: '-- اكتب اسم الإجراء أو اختر من القائمة --',
+    allowClear: true,
+    width: '100%'
+    });
+
+    // 2. تحديث الحقل عند التغيير في Select2 ليقبل التحقق في HTML5
+    $('.select2-search').on('change', function () {
+    $(this).valid?.(); // استخدام Optional Chaining لتجنب الأخطاء
+    });
+    });
+</script>
